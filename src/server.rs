@@ -30,7 +30,7 @@ fn r(result: Result<serde_json::Value, anyhow::Error>) -> String {
     match result { Ok(v) => serde_json::to_string_pretty(&v).unwrap(), Err(e) => format!("Error: {}", e) }
 }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl InfraServer {
     // === Services (5) ===
 
@@ -188,4 +188,11 @@ impl InfraServer {
     async fn add_domain(&self, Parameters(input): Parameters<DnsInput>) -> String {
         r(self.backend.api.post("/domains", &json!({"domain": input.domain})).await)
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: InfraServer,
+    task_tools: ["get_deploy_history"],
+    approval_tools: ["get_deploy_history", "deploy", "rollback", "restart", "set_dns", "delete_dns", "set_secret", "delete_secret", "rotate_secret", "promote", "add_domain"],
+    cache_ttl_ms: 60_000,
 }
