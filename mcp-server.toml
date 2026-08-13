@@ -1,0 +1,179 @@
+server_id = "mcp_infrastructure"
+display_name = "Infrastructure"
+version = "1.0.0"
+domain = "infrastructure"
+sdk_version = "0.2.0"
+risk_level = "critical"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = []
+governance_gates = ["mrtr_approval"]
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "list_services"
+description = "List all deployed services/apps with status"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_service"
+description = "Get service details: status, replicas, image, resources, URL"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_logs"
+description = "Get service logs (last N lines or since timestamp)"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_resources"
+description = "Get service resource usage: CPU, memory, network"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_deploy_history"
+description = "Get deployment history for a service"
+risk_class = "production_deployment"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "deploy"
+description = "Deploy a service (new image/tag or redeploy current)"
+risk_class = "production_deployment"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "scale"
+description = "Scale a service to N replicas"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "rollback"
+description = "Rollback a service to a previous version"
+risk_class = "production_deployment"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "restart"
+description = "Restart a service (zero-downtime rolling restart)"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "list_dns"
+description = "List DNS records for a domain"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "set_dns"
+description = "Create or update a DNS record"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "delete_dns"
+description = "Delete a DNS record"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "list_secrets"
+description = "List secrets/env vars for a service or environment"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "set_secret"
+description = "Set a secret/env var"
+risk_class = "identity_security_action"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "delete_secret"
+description = "Delete a secret/env var"
+risk_class = "identity_security_action"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "rotate_secret"
+description = "Rotate a secret (generate new value)"
+risk_class = "identity_security_action"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "list_environments"
+description = "List environments (production, staging, development)"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_environment"
+description = "Get environment details: services, status, URL"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "promote"
+description = "Promote a deployment from one environment to another"
+risk_class = "production_deployment"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "list_containers"
+description = "List running containers/pods for a service"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_cluster_health"
+description = "Get cluster/platform health overview"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_costs"
+description = "Get cost breakdown by service and environment"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_domains"
+description = "List custom domains with SSL status"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "add_domain"
+description = "Add a custom domain to a service"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
